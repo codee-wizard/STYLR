@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYLR | The Future of Personal Styling</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="loading">
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Noise Overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">STYLR ⚡</span>
+        </div>
+        <div class="nav-links">
+            <a href="#discover" class="magnetic-link">Discover</a>
+            <a href="#how-it-works" class="magnetic-link">How it Works</a>
+            <a href="#featured" class="magnetic-link">Featured</a>
+        </div>
+        <div class="nav-actions">
+            <a href="#" class="btn btn-ghost magnetic-link">Log In</a>
+            <a href="#join" class="btn btn-pill btn-glow magnetic-link">Join as Stylist</a>
+        </div>
+    </nav>
+
+    <!-- Global Wrapper for smooth scroll -->
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+
+            <!-- ================= HERO SECTION (ATOMIC ORGANISM) ================= -->
+            <section class="hero" id="hero">
+                <div class="gradient-blobs">
+                    <div class="blob blob-1"></div>
+                    <div class="blob blob-2"></div>
+                    <div class="blob blob-3"></div>
+                </div>
+                
+                <div class="container hero-container relative">
+                    <div class="hero-layout">
+                        
+                        <!-- Left Side: Text + Interactive Molecules -->
+                        <div class="hero-left">
+                            <div class="pill-badge glass atomic-element" data-speed="-1">
+                                <span class="pulse-dot"></span> Personal Styling & Discovery
+                            </div>
+                            
+                            <h1 class="hero-title title-glitch" data-text="Let's find your Style Makeover stylist.">
+                                Let's find your Style<br><span class="text-neon">Makeover stylist.</span>
+                            </h1>
+                            
+                            <ul class="hero-bullets">
+                                <li><i data-lucide="sparkles" class="bullet-icon"></i> Discover, inquire with, and book the perfect stylist for you.</li>
+                                <li><i data-lucide="wallet" class="bullet-icon"></i> Transparent pricing and verified pros for every budget.</li>
+                                <li><i data-lucide="zap" class="bullet-icon"></i> Personalized recommendations to match your exact vibe.</li>
+                            </ul>
+                            
+                            <div class="cta-molecule mt-2">
+                                <a href="#discover" class="btn btn-primary btn-lg magnetic">
+                                    <span>Take The Style Quiz</span>
+                                </a>
+                                <a href="#how-it-works" class="btn btn-ghost btn-lg magnetic">
+                                    <span>Browse Stylists</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Inspired Cinematic Image Layout -->
+                        <div class="hero-right">
+                            <div class="hero-image-wrapper">
+                                <!-- Background Ambient Layer -->
+                                <div class="ambient-layer">
+                                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80" alt="Ambient Texture">
+                                </div>
+                                
+                                <!-- Crisp Focus Layer Wrapper -->
+                                <div class="focus-container">
+                                    <div class="focus-layer glass">
+                                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80" alt="Fashion Transformation">
+                                    </div>
+                                    
+                                    <!-- Floating Info Pills (Perfectly Aligned Stack) -->
+                                    <div class="info-pill-stack atomic-element" data-speed="1.2">
+                                        <div class="info-pill glass">
+                                            <i data-lucide="check-circle-2"></i> Highly recommended
+                                        </div>
+                                        <div class="info-pill glass">
+                                            <i data-lucide="calendar"></i> Available on your date
+                                        </div>
+                                        <div class="info-pill glass">
+                                            <i data-lucide="tag"></i> In your budget
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= DISCOVER (SWIPE) SECTION ================= -->
+            <section class="discover" id="discover">
+                <div class="container">
+                    <div class="section-header align-center reveal-up">
+                        <h2 class="section-title">Match Your Vibe.</h2>
+                        <p class="section-desc">Swipe right to shortlist your favorite stylists. Swipe left to pass.</p>
+                    </div>
+
+                    <!-- Stylist Match Deck -->
+                    <div class="swipe-container reveal-up" id="swipe-container">
+                        <div class="swipe-deck" id="swipe-deck">
+                            <!-- Cards will be populated by JS -->
+                        </div>
+                        
+                        <div class="swipe-controls">
+                            <button class="control-btn reject btn-glass magnetic" id="btn-reject" aria-label="Skip">
+                                <i data-lucide="x"></i>
+                            </button>
+                            <button class="control-btn accept btn-primary magnetic" id="btn-accept" aria-label="Shortlist">
+                                <i data-lucide="heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Shortlist Preview -->
+                    <div class="shortlist-preview hide" id="shortlist-preview">
+                        <h3>Your Shortlist (<span id="shortlist-count">0</span>)</h3>
+                        <div class="shortlist-avatars" id="shortlist-avatars"></div>
+                        <button class="btn btn-ghost mt-2">View Matches <i data-lucide="arrow-right"></i></button>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ================= HOW IT WORKS (SPLIT) ================= -->
+            <section class="how-it-works" id="how-it-works">
+                <div class="container">
+                    <div class="split-layout">
+                        <!-- Customers -->
+                        <div class="split-side customer-side glass reveal-left">
+                            <div class="side-badge">For Clients</div>
+                            <h2 class="side-title">Upgrade Your Style</h2>
+                            <ul class="step-list">
+                                <li>
+                                    <div class="step-icon glass-icon"><i data-lucide="search"></i></div>
+                                    <div class="step-content">
+                                        <h4>Browse Match</h4>
+                                        <p>Find stylists by vibe, budget, and location.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="step-icon glass-icon"><i data-lucide="calendar"></i></div>
+                                    <div class="step-content">
+                                        <h4>Book Instantly</h4>
+                                        <p>Pick a package and schedule a virtual or IRL session.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="step-icon glass-icon"><i data-lucide="sparkles"></i></div>
+                                    <div class="step-content">
+                                        <h4>Transform</h4>
+                                        <p>Get your personalized lookbook and shopping links.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Stylists -->
+                        <div class="split-side stylist-side glass reveal-right">
+                            <div class="side-badge neon">For Stylists</div>
+                            <h2 class="side-title">Build Your Empire</h2>
+                            <ul class="step-list">
+                                <li>
+                                    <div class="step-icon glass-icon"><i data-lucide="user-circle"></i></div>
+                                    <div class="step-content">
+                                        <h4>Create Profile</h4>
+                                        <p>Showcase your portfolio, rates, and unique aesthetic.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="step-icon glass-icon"><i data-lucide="zap"></i></div>
+                                    <div class="step-content">
+                                        <h4>Get Discovered</h4>
+                                        <p>Stop chasing clients. Let them find you on STYLR.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="step-icon glass-icon"><i data-lucide="wallet"></i></div>
+                                    <div class="step-content">
+                                        <h4>Get Paid Securely</h4>
+                                        <p>Manage bookings and payouts all in one seamless dashboard.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= HORIZONTAL SCROLL FEATURED ================= -->
+            <section class="featured-scroll" id="featured">
+                <div class="container container-full">
+                    <div class="section-header reveal-up">
+                        <h2 class="section-title">Trending Artists</h2>
+                        <div class="filters">
+                            <button class="filter-btn active">All</button>
+                            <button class="filter-btn">Vintage</button>
+                            <button class="filter-btn">Streetwear</button>
+                            <button class="filter-btn">Avant-Garde</button>
+                        </div>
+                    </div>
+
+                    <div class="horizontal-scroller reveal-up">
+                        <div class="scroll-track">
+                            <!-- Card 1 -->
+                            <div class="featured-card">
+                                <div class="card-image">
+                                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80" alt="Sarah J.">
+                                    <div class="card-tags">
+                                        <span class="glass-tag">Streetwear</span>
+                                        <span class="glass-tag">⭐ 4.9</span>
+                                    </div>
+                                </div>
+                                <div class="card-info glass">
+                                    <h3>Sarah J.</h3>
+                                    <p>NYC • Starting $150</p>
+                                    <button class="btn btn-primary compact magnetic">Book</button>
+                                </div>
+                            </div>
+                            <!-- Card 2 -->
+                            <div class="featured-card card-offset">
+                                <div class="card-image">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" alt="Marcus K.">
+                                    <div class="card-tags">
+                                        <span class="glass-tag">Avant-Garde</span>
+                                        <span class="glass-tag">⭐ 5.0</span>
+                                    </div>
+                                </div>
+                                <div class="card-info glass">
+                                    <h3>Marcus K.</h3>
+                                    <p>London • Starting $250</p>
+                                    <button class="btn btn-primary compact magnetic">Book</button>
+                                </div>
+                            </div>
+                            <!-- Card 3 -->
+                            <div class="featured-card">
+                                <div class="card-image">
+                                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80" alt="Elena R.">
+                                    <div class="card-tags">
+                                        <span class="glass-tag">Vintage</span>
+                                        <span class="glass-tag">⭐ 4.8</span>
+                                    </div>
+                                </div>
+                                <div class="card-info glass">
+                                    <h3>Elena R.</h3>
+                                    <p>Milan • Starting $120</p>
+                                    <button class="btn btn-primary compact magnetic">Book</button>
+                                </div>
+                            </div>
+                            <!-- Card 4 -->
+                            <div class="featured-card card-offset">
+                                <div class="card-image">
+                                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=800&q=80" alt="David L.">
+                                    <div class="card-tags">
+                                        <span class="glass-tag">Luxury Menswear</span>
+                                        <span class="glass-tag">⭐ 4.9</span>
+                                    </div>
+                                </div>
+                                <div class="card-info glass">
+                                    <h3>David L.</h3>
+                                    <p>Paris • Starting $300</p>
+                                    <button class="btn btn-primary compact magnetic">Book</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TESTIMONIALS (FLOATING BUBBLES) ================= -->
+            <section class="testimonials relative" id="testimonials">
+                 <div class="container align-center">
+                    <h2 class="section-title reveal-up">The Hype is Real.</h2>
+                    
+                    <div class="bubble-universe">
+                        <div class="speech-bubble bubble-1 glass glow-pink reveal-up" style="transition-delay: 0.1s">
+                            <p>"Found my dream stylist in 5 swipes. She completely redefined my office wardrobe."</p>
+                            <div class="author">- Jane Doe</div>
+                        </div>
+                        <div class="speech-bubble bubble-2 glass glow-blue reveal-up" style="transition-delay: 0.2s">
+                            <p>"The booking flow is insane. So easy. Highly recommend Marcus!"</p>
+                            <div class="author">- John S.</div>
+                        </div>
+                        <div class="speech-bubble bubble-3 glass glow-yellow reveal-up" style="transition-delay: 0.3s">
+                            <p>"I listed my services and got 3 clients in my first week. Incredible platform."</p>
+                            <div class="author">- Amanda C. (Stylist)</div>
+                        </div>
+                    </div>
+                 </div>
+            </section>
+
+            <!-- ================= JOIN CTA SECTION ================= -->
+            <section class="join-cta" id="join">
+                <div class="container container-narrow glass-panel reveal-up">
+                    <div class="join-content">
+                        <h2>Monetize Your <br><span class="text-neon">Impeccable Taste.</span></h2>
+                        <p>Join hundreds of stylists making a living doing what they love. Zero listing fees, high-end clientele.</p>
+                        <form class="quick-join-form">
+                            <input type="email" placeholder="Enter your email to apply" class="glass-input">
+                            <button type="submit" class="btn btn-primary magnetic">Start Earning</button>
+                        </form>
+                    </div>
+                    <div class="join-visual">
+                        <!-- Abstract shapes and UI elements mimicking a dashboard -->
+                        <div class="mock-dash glass">
+                            <div class="dash-header">
+                                <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                            </div>
+                            <div class="dash-body">
+                                <div class="dash-row"><span class="icon">💰</span> Recent Payout <strong>+$450</strong></div>
+                                <div class="dash-row"><span class="icon">📅</span> New Booking <strong>Tomorrow 2PM</strong></div>
+                                <div class="dash-row"><span class="icon">📈</span> Profile Views <strong>+12%</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= FOOTER ================= -->
+            <footer>
+                <div class="container">
+                    <div class="footer-grid">
+                        <div class="footer-brand">
+                            <h2>STYLR ⚡</h2>
+                            <p>The ultimate marketplace for fashion, aesthetics, and identity.</p>
+                        </div>
+                        <div class="footer-links">
+                            <h4>Platform</h4>
+                            <a href="#">Find a Stylist</a>
+                            <a href="#">How it Works</a>
+                            <a href="#">Pricing</a>
+                        </div>
+                        <div class="footer-links">
+                            <h4>Stylists</h4>
+                            <a href="#">Apply Now</a>
+                            <a href="#">Stylist Resources</a>
+                            <a href="#">Success Stories</a>
+                        </div>
+                        <div class="footer-links">
+                            <h4>Connect</h4>
+                            <a href="#">Instagram</a>
+                            <a href="#">TikTok</a>
+                            <a href="#">Support</a>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <p>© 2026 STYLR Inc. Stay Funky. 🚀</p>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Hammer.js for swipe gestures -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/hammer.js/2.0.8/hammer.min.js"></script>
+    <!-- GSAP for complex animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
